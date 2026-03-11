@@ -1,0 +1,45 @@
+# Example Cron Configuration for Auto-Reboot Router
+# ===================================================
+#
+# This file shows how to configure cron jobs for the router reboot script.
+# You can use this instead of systemd service if you prefer.
+#
+# Edit crontab with: sudo crontab -e
+# Then add one of the examples below:
+
+# Example 1: Check every 5 minutes
+# */5 * * * * /usr/bin/python3 /home/pi/auto-reboot-router-by-rpi/main.py check_once
+
+# Example 2: Check every 10 minutes during daytime (9 AM to 9 PM)
+# */10 9-21 * * * /usr/bin/python3 /home/pi/auto-reboot-router-by-rpi/main.py check_once
+
+# Example 3: Check every hour at quarter past
+# 15 * * * * /usr/bin/python3 /home/pi/auto-reboot-router-by-rpi/main.py check_once
+
+# Example 4: Check every 30 minutes
+# */30 * * * * /usr/bin/python3 /home/pi/auto-reboot-router-by-rpi/main.py check_once
+
+# Note: Replace /home/pi/ with your actual script directory
+
+# To edit the crontab:
+# 1. Open terminal
+# 2. Run: sudo crontab -e
+# 3. Add one of the lines above
+# 4. Save and exit
+
+# To view current cron jobs:
+# sudo crontab -l
+
+# To view cron logs:
+# grep CRON /var/log/syslog     # On Debian/Raspbian
+# journalctl -u cron             # On systemd systems
+
+# Cron Schedule Format:
+# ┌───────────── minute (0 - 59)
+# │ ┌───────────── hour (0 - 23)
+# │ │ ┌───────────── day of month (1 - 31)
+# │ │ │ ┌───────────── month (1 - 12)
+# │ │ │ │ ┌───────────── day of week (0 - 7) (0 or 7 is Sunday)
+# │ │ │ │ │
+# │ │ │ │ │
+# * * * * * <command>
